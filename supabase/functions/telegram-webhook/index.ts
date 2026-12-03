@@ -61,6 +61,35 @@ async function telegramReply(botToken: string, chatId: string, text: string) {
   if (!result.ok) throw new Error(`TELEGRAM_${result.status}`)
 }
 
+const REGISTRATION_BONUS_PDF: Record<string, string> = {
+  'kaip-parduoti-kai-nesate-prie-ekrano':
+    'https://lmvxmtnxfpatnohystos.supabase.co/storage/v1/object/public/funnel-assets/d50edf5a-f6d2-406a-adae-5d5ec3128635/vebinaro-kontrolinis-sarasas.pdf',
+}
+
+async function telegramDocument(
+  botToken: string,
+  chatId: string,
+  documentUrl: string,
+  caption: string,
+) {
+  const result = await fetch(
+    `https://api.telegram.org/bot${botToken}/sendDocument`,
+    {
+      method: 'POST',
+      signal: AbortSignal.timeout(15_000),
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        document: documentUrl,
+        caption: caption.slice(0, 1024),
+      }),
+    },
+  )
+  if (!result.ok) {
+    console.error('Telegram document failed', result.status, await result.text())
+  }
+}
+
 async function generateAiReply(input: {
   apiKey: string
   systemPrompt: string
@@ -237,6 +266,15 @@ serve(async (req) => {
           chatId,
           `${completion.result_status === 'registered' ? 'Registracija sėkminga.' : 'Jūs jau užsiregistravote į šį vebinarą.'} Priminimus apie webinarą gausite čia.\n\nAsmeninė webinaro nuoroda: ${personalUrl}`,
         )
+        const bonusPdf = REGISTRATION_BONUS_PDF[String(completion.webinar_slug)]
+        if (bonusPdf) {
+          await telegramDocument(
+            botToken,
+            chatId,
+            bonusPdf,
+            'Jūsų dovana: kontrolinis sąrašas „Kaip paruošti vebinarą, kuris parduoda be jūsų“.',
+          )
+        }
         return json({ received: true, status: completion.result_status })
       }
       if (completion?.result_status === 'registration_closed') {
