@@ -52,7 +52,7 @@ export function Header() {
           <LanguageSwitch />
           <ThemeToggle />
           <Link
-            to="/webinars"
+            to="/login"
             className="bg-foreground text-background ml-1 inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg"
           >
             {t('landing:hero.ctaPrimary')}
@@ -89,7 +89,7 @@ export function Header() {
               <ThemeToggle />
             </div>
             <Link
-              to="/webinars"
+              to="/login"
               onClick={() => setOpen(false)}
               className="bg-primary text-primary-foreground mt-3 flex h-11 items-center justify-center gap-2 rounded-xl font-semibold"
             >

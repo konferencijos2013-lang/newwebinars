@@ -8,8 +8,8 @@ export function ProtectedRoute({ children }: { children?: React.ReactNode }) {
 
   if (status === 'loading') {
     return (
-      <div className="flex flex-1 items-center justify-center py-20">
-        <Spinner />
+      <div className="bg-background flex min-h-svh items-center justify-center">
+        <Spinner className="h-8 w-8" />
       </div>
     )
   }

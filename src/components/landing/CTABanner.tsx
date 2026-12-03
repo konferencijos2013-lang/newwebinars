@@ -22,7 +22,7 @@ export function CTABanner() {
               {t('cta.subtitle')}
             </p>
             <Link
-              to="/webinars"
+              to="/login"
               className="text-primary mt-9 inline-flex h-13 items-center gap-2 rounded-full bg-white px-8 font-bold shadow-xl transition-all hover:-translate-y-1 hover:shadow-2xl"
             >
               {t('cta.button')}

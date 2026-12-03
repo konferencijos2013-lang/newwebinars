@@ -41,7 +41,7 @@ export function Hero() {
             </p>
             <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <Link
-                to="/webinars"
+                to="/login"
                 className="from-primary text-primary-foreground shadow-primary/20 inline-flex h-13 items-center justify-center gap-2 rounded-full bg-gradient-to-r to-violet-500 px-7 font-semibold shadow-xl transition-all hover:-translate-y-1 hover:shadow-2xl"
               >
                 {t('hero.ctaPrimary')}

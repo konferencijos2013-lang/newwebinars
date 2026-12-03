@@ -27,8 +27,22 @@ function cookieMaxAge(key: string): number {
 
 const cookieStorage = {
   getItem(key: string): string | null {
-    const match = document.cookie.match(new RegExp('(^| )' + key + '=([^;]+)'))
-    return match ? decodeURIComponent(match[2]) : null
+    try {
+      const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      const match = document.cookie.match(
+        new RegExp('(?:^|; )' + escaped + '=([^;]*)'),
+      )
+      if (!match) return null
+      const value = decodeURIComponent(match[1] ?? '')
+      // A session cookie larger than the browser limit is stored truncated.
+      // Returning that fragment makes getSession throw and leaves protected
+      // pages on a blank loading screen.
+      if (key.includes('auth-token')) JSON.parse(value)
+      return value
+    } catch (error) {
+      console.error('[auth] ignoring unreadable session cookie', error)
+      return null
+    }
   },
   setItem(key: string, value: string): void {
     const expires = new Date(Date.now() + cookieMaxAge(key)).toUTCString()

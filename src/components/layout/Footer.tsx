@@ -46,7 +46,7 @@ export function Footer() {
           </Link>
           <Link
             className="text-primary inline-flex items-center gap-1"
-            to="/webinars"
+            to="/login"
           >
             {t('landing:hero.ctaPrimary')}
             <ArrowUpRight className="h-3.5 w-3.5" />

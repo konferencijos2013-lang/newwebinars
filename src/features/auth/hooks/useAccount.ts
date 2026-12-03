@@ -73,8 +73,22 @@ export function useAccount() {
         return
       }
 
-      const { data: sessionData } = await supabase.auth.getSession()
-      const userId = sessionData.session?.user.id
+      let userId: string | undefined
+      try {
+        const { data: sessionData } = await supabase.auth.getSession()
+        userId = sessionData.session?.user.id
+      } catch (error) {
+        console.error('[useAccount] session lookup failed', error)
+        if (isActive)
+          setState({
+            status: 'error',
+            account: null,
+            membership: null,
+            memberships: [],
+            error: error instanceof Error ? error : new Error(String(error)),
+          })
+        return
+      }
       if (!userId) {
         if (isActive)
           setState({
