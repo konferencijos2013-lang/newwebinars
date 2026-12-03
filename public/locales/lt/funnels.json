@@ -68,6 +68,11 @@
   "countdownModeVisitor": "Nuo lankytojo įėjimo",
   "countdownDuration": "Minutės nuo įėjimo",
   "countdownVisitorHint": "Kiekvienam lankytojui laikmatis pradedamas atidarius puslapį.",
+  "countdownLabel": "Laikas iki vebinaro",
+  "countdownDays": "d.",
+  "countdownHours": "val.",
+  "countdownMinutes": "min.",
+  "countdownSeconds": "sek.",
   "blocks": {
     "hero": "Hero",
     "text": "Tekstas",

@@ -68,6 +68,11 @@
   "countdownModeVisitor": "From visitor entry",
   "countdownDuration": "Minutes from entry",
   "countdownVisitorHint": "Each visitor starts this countdown when they open the page.",
+  "countdownLabel": "Time until the webinar",
+  "countdownDays": "d.",
+  "countdownHours": "h.",
+  "countdownMinutes": "min.",
+  "countdownSeconds": "sec.",
   "blocks": {
     "hero": "Hero",
     "text": "Text",

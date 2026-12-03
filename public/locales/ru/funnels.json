@@ -68,6 +68,11 @@
   "countdownModeVisitor": "С момента входа посетителя",
   "countdownDuration": "Минуты с момента входа",
   "countdownVisitorHint": "Для каждого посетителя таймер запускается при открытии страницы.",
+  "countdownLabel": "Время до вебинара",
+  "countdownDays": "д.",
+  "countdownHours": "ч.",
+  "countdownMinutes": "мин.",
+  "countdownSeconds": "сек.",
   "blocks": {
     "hero": "Hero",
     "text": "Текст",

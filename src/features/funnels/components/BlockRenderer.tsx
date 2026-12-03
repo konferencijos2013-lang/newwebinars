@@ -80,6 +80,13 @@ function Countdown({
       ? visitorStart + durationMinutes * 60_000
       : new Date(String(content.target || fallbackTarget || '')).getTime()
   const parts = remainingTime(target, now)
+  const { t } = useTranslation('funnels')
+  const units = [
+    [parts.days, t('countdownDays')],
+    [parts.hours, t('countdownHours')],
+    [parts.minutes, t('countdownMinutes')],
+    [parts.seconds, t('countdownSeconds')],
+  ] as const
 
   if (!cards) {
     const hours = parts.days * 24 + parts.hours
@@ -95,14 +102,9 @@ function Countdown({
   return (
     <div
       className={`flex justify-center gap-2 sm:gap-3 ${align === 'start' ? '@3xl:justify-start' : ''}`}
-      aria-label="Countdown"
+      aria-label={t('countdownLabel')}
     >
-      {[
-        [parts.days, 'D.'],
-        [parts.hours, 'H.'],
-        [parts.minutes, 'MIN.'],
-        [parts.seconds, 'SEC.'],
-      ].map(([value, label]) => (
+      {units.map(([value, label]) => (
         <div
           key={label}
           className="min-w-16 rounded-xl bg-white/95 px-3 py-2 text-center text-slate-900 shadow-sm"
