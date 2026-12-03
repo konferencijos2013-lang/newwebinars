@@ -71,26 +71,28 @@ export function useUser() {
       }
 
       // Refetch profile role after sign-in to keep admin check accurate.
-      supabase
-        .from('profiles')
-        .select('role')
-        .eq('id', session.user.id)
-        .single()
-        .then(({ data: profile }) => {
+      void (async () => {
+        try {
+          const { data: profile, error } = await supabase
+            .from('profiles')
+            .select('role')
+            .eq('id', session.user.id)
+            .single()
+          if (error) throw error
           if (!isActive) return
           setState({
             status: 'authenticated',
             user: mapUser(session.user, profile?.role ?? null),
           })
-        })
-        .catch((error) => {
+        } catch (error) {
           console.error('[useUser] profile lookup failed', error)
           if (!isActive) return
           setState({
             status: 'authenticated',
             user: mapUser(session.user, null),
           })
-        })
+        }
+      })()
     })
 
     return () => {
