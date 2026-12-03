@@ -295,8 +295,10 @@ function RegistrationForm({
   }
 
   const disabled = isPreview || !webinar.webinarId || submitting
+  const fieldClass =
+    'mt-1.5 w-full rounded-xl border-2 border-slate-300 bg-white px-4 py-3.5 text-base text-slate-900 shadow-[inset_0_1px_2px_rgba(15,23,42,0.06)] outline-none placeholder:text-slate-400 focus:border-[#5b4cf0] focus:ring-4 focus:ring-[#5b4cf0]/15'
   return (
-    <div className="mx-auto max-w-md space-y-3">
+    <div className="mx-auto max-w-md space-y-4 rounded-[1.75rem] border border-slate-200 bg-white px-5 py-7 shadow-[0_22px_50px_-24px_rgba(12,35,64,0.55),0_10px_20px_-16px_rgba(12,35,64,0.35)] sm:px-7">
       {typeof content.title === 'string' && content.title.trim() && (
         <Rich
           html={content.title}
@@ -315,35 +317,44 @@ function RegistrationForm({
         </p>
       ) : null}
       {webinar.webinarAccessMode === 'password_protected' && (
-        <input
-          disabled={disabled}
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          placeholder="Slaptažodis"
-          className="border-border bg-background w-full rounded-xl border px-4 py-3 text-sm"
-        />
+        <label className="block text-sm font-semibold text-slate-800">
+          Slaptažodis
+          <input
+            disabled={disabled}
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            placeholder="Slaptažodis"
+            className={fieldClass}
+          />
+        </label>
       )}
       {collectName && (
-        <input
-          disabled={disabled}
-          value={fullName}
-          onChange={(event) => setFullName(event.target.value)}
-          placeholder={t('fullName')}
-          className="border-border bg-background w-full rounded-xl border px-4 py-3 text-sm"
-        />
+        <label className="block text-sm font-semibold text-slate-800">
+          {t('fullName')}
+          <input
+            disabled={disabled}
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
+            placeholder={t('fullName')}
+            className={fieldClass}
+          />
+        </label>
       )}
       {(method === 'email' || method === 'both') && (
         <form onSubmit={submit} className="space-y-3">
-          <input
-            required
-            type="email"
-            disabled={disabled}
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder={t('email')}
-            className="border-border bg-background w-full rounded-xl border px-4 py-3 text-sm"
-          />
+          <label className="block text-sm font-semibold text-slate-800">
+            {t('email')}
+            <input
+              required
+              type="email"
+              disabled={disabled}
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder={t('email')}
+              className={fieldClass}
+            />
+          </label>
           <button
             disabled={disabled}
             className="bg-primary text-primary-foreground w-full rounded-xl px-4 py-3 font-semibold disabled:opacity-60"
@@ -794,7 +805,7 @@ function BlockContent({
           <Rich
             html={content.text}
             fallback="Text content"
-            className="text-foreground [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5"
+            className="text-foreground text-[1.0625rem] leading-8 [&_a]:underline [&_h2]:mb-3 [&_h2]:text-[1.7rem] [&_h2]:leading-tight [&_h2]:font-bold [&_h3]:mt-6 [&_h3]:mb-2 [&_h3]:text-xl [&_h3]:font-semibold [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:space-y-3 [&_ol]:pl-6 [&_p+p]:mt-4 [&_strong]:font-semibold [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-3 [&_ul]:pl-6"
           />
         </div>
       )
@@ -848,7 +859,7 @@ function BlockContent({
       )
     case 'registration_form':
       return (
-        <div id="registration" className={common}>
+        <div id="registration" className={`${common} scroll-mt-6`}>
           <RegistrationForm
             content={content}
             isPreview={isPreview}
@@ -917,10 +928,10 @@ function BlockContent({
       )
       return (
         <div className={common}>
-          <div className="mx-auto flex max-w-xl items-center gap-4">
+          <div className="mx-auto flex max-w-2xl items-start gap-4">
             {onReplaceImage ? (
               <EditorImagePicker
-                className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-slate-200"
+                className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-slate-200"
                 label={
                   photo
                     ? t('heroPhotoReplace', { defaultValue: 'Replace photo' })
@@ -932,7 +943,7 @@ function BlockContent({
                 {portrait}
               </EditorImagePicker>
             ) : photo ? (
-              <div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-slate-200">
+              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full bg-slate-200 ring-4 ring-white shadow-md">
                 {portrait}
               </div>
             ) : null}
@@ -943,7 +954,7 @@ function BlockContent({
               <Rich
                 html={content.bio}
                 fallback="Short bio"
-                className="text-muted-foreground text-sm"
+                className="text-foreground mt-1 text-[1.02rem] leading-7 [&_strong]:font-semibold"
               />
             </div>
           </div>
@@ -985,6 +996,14 @@ function BlockContent({
             ) : null}
             <a
               href={safePublicUrl(content.url)}
+              onClick={(event) => {
+                const href = safePublicUrl(content.url)
+                if (!href.startsWith('#')) return
+                event.preventDefault()
+                document
+                  .querySelector(href)
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+              }}
               className={`mt-5 inline-block rounded-full px-8 py-3 font-semibold ${buttonColor ? 'text-white' : 'bg-primary text-primary-foreground'}`}
               style={buttonColor ? { backgroundColor: buttonColor } : undefined}
             >

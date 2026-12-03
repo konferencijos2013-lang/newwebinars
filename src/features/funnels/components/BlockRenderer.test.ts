@@ -15,6 +15,7 @@ describe('safePublicUrl', () => {
       'https://example.com/offer',
     )
     expect(safePublicUrl('/pricing')).toBe('/pricing')
+    expect(safePublicUrl('#registration')).toBe('#registration')
   })
 
   it('rejects executable, protocol-relative, and malformed URLs', () => {
