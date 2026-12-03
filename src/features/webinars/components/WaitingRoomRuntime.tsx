@@ -50,6 +50,11 @@ export function WaitingRoomRuntime(props: WaitingRoomRuntimeProps) {
   )
 }
 
+const BONUS_PDF_BY_SLUG: Record<string, string> = {
+  'kaip-parduoti-kai-nesate-prie-ekrano':
+    'https://lmvxmtnxfpatnohystos.supabase.co/storage/v1/object/public/funnel-assets/d50edf5a-f6d2-406a-adae-5d5ec3128635/vebinaro-kontrolinis-sarasas.pdf',
+}
+
 function WaitingRoomRuntimeContent({
   webinarSlug,
   accessToken,
@@ -57,7 +62,7 @@ function WaitingRoomRuntimeContent({
   onNavigate,
   className = 'mx-auto max-w-3xl py-16 text-center',
 }: WaitingRoomRuntimeProps) {
-  const { t } = useTranslation('public')
+  const { t, i18n } = useTranslation('public')
   const [webinar, setWebinar] = useState<Webinar | null>(null)
   const [registration, setRegistration] = useState<Registration | null>(null)
   const [status, setStatus] = useState<'loading' | 'error' | 'ready'>('loading')
@@ -163,9 +168,27 @@ function WaitingRoomRuntimeContent({
     ? new Date(webinar.scheduled_at).getTime()
     : null
   const diff = startTime ? Math.max(0, startTime - now) : 0
-  const seconds = Math.floor((diff / 1_000) % 60)
-  const minutes = Math.floor((diff / 1_000 / 60) % 60)
-  const hours = Math.floor(diff / 1_000 / 60 / 60)
+  const totalSeconds = Math.floor(diff / 1_000)
+  const seconds = totalSeconds % 60
+  const minutes = Math.floor(totalSeconds / 60) % 60
+  const hours = Math.floor(totalSeconds / 3_600) % 24
+  const days = Math.floor(totalSeconds / 86_400)
+  const locale =
+    i18n.resolvedLanguage === 'ru'
+      ? 'ru-RU'
+      : i18n.resolvedLanguage === 'en'
+        ? 'en-GB'
+        : 'lt-LT'
+  const when = webinar.scheduled_at
+    ? new Date(webinar.scheduled_at).toLocaleString(locale, {
+        weekday: 'long',
+        month: 'long',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : ''
+  const bonusPdf = BONUS_PDF_BY_SLUG[webinar.slug]
   const canEnter =
     !startTime ||
     now >= startTime - (webinar.early_entry_minutes ?? 15) * 60 * 1_000
@@ -193,18 +216,51 @@ function WaitingRoomRuntimeContent({
     else window.location.assign(localizedPath(destination))
   }
 
+  const units = [
+    [days, t('countdownDays')],
+    [hours, t('countdownHours')],
+    [minutes, t('countdownMinutes')],
+    [seconds, t('countdownSeconds')],
+  ] as const
+
   return (
     <div className={className}>
-      <Card>
-        <CardTitle className="text-2xl">{webinar.title}</CardTitle>
-        <CardDescription className="mt-2">
-          {t('waitingRoomDescription')}
-        </CardDescription>
+      <Card className="border-slate-200 bg-white shadow-[0_18px_40px_-28px_rgba(12,35,64,0.45)]">
+        <p className="text-xs font-semibold tracking-[0.18em] text-slate-500 uppercase">
+          {t('waitingRoomReserved')}
+        </p>
+        <CardTitle className="mt-3 text-3xl leading-tight text-slate-950">
+          {webinar.title}
+        </CardTitle>
+        {when ? (
+          <CardDescription className="mt-3 text-base text-slate-600">
+            {when}
+          </CardDescription>
+        ) : null}
 
         {startTime ? (
-          <div className="mt-8 text-5xl font-bold tabular-nums">
-            {String(hours).padStart(2, '0')}:{String(minutes).padStart(2, '0')}:
-            {String(seconds).padStart(2, '0')}
+          <div className="mt-8">
+            <p className="text-sm font-medium text-slate-500">
+              {t('waitingRoomUntil')}
+            </p>
+            <div
+              className="mt-3 flex justify-center gap-2 sm:gap-3"
+              aria-label={t('waitingRoomUntil')}
+            >
+              {units.map(([value, label]) => (
+                <div
+                  key={label}
+                  className="min-w-16 rounded-2xl bg-[#d6e8f8] px-3 py-3 text-slate-950"
+                >
+                  <div className="text-3xl font-bold tabular-nums">
+                    {String(value).padStart(2, '0')}
+                  </div>
+                  <div className="mt-1 text-[11px] font-semibold tracking-wide text-slate-500">
+                    {label}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         ) : (
           <p className="text-muted-foreground mt-8">{t('onDemandReady')}</p>
@@ -276,10 +332,29 @@ function WaitingRoomRuntimeContent({
             ) : null}
           </div>
         ) : (
-          <Button className="mt-8" disabled={!canEnter} onClick={enterRoom}>
-            {canEnter ? t('enterRoom') : t('roomNotOpen')}
-          </Button>
+          canEnter ? (
+            <Button className="mt-8" onClick={enterRoom}>
+              {t('enterRoom')}
+            </Button>
+          ) : (
+            <p className="mt-8 text-sm font-medium text-slate-500">
+              {t('waitingRoomOpensLater')}
+            </p>
+          )
         )}
+        {bonusPdf ? (
+          <a
+            className="mt-6 inline-flex rounded-full bg-[#0c2340] px-5 py-2.5 text-sm font-semibold text-white"
+            href={bonusPdf}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t('waitingRoomGift')}
+          </a>
+        ) : null}
+        <p className="mx-auto mt-5 max-w-md text-sm leading-6 text-slate-500">
+          {t('waitingRoomPrepare')}
+        </p>
       </Card>
     </div>
   )

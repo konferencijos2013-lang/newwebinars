@@ -23,14 +23,19 @@ export function WaitingRoomContent({
           <CardDescription className="mt-2">
             {t('waitingRoomDescription')}
           </CardDescription>
-          <div className="mt-8 text-5xl font-bold tabular-nums">00:15:00</div>
-          <button
-            type="button"
-            disabled
-            className="bg-primary text-primary-foreground mt-8 inline-flex h-10 items-center justify-center rounded-md px-4 text-sm font-medium opacity-70"
-          >
-            {t('enterRoom')}
-          </button>
+          <div className="mt-8 flex justify-center gap-2">
+            {['00', '00', '15', '00'].map((value, index) => (
+              <div
+                key={index}
+                className="min-w-16 rounded-2xl bg-[#d6e8f8] px-3 py-3 text-3xl font-bold text-slate-950"
+              >
+                {value}
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 text-sm font-medium text-slate-500">
+            {t('waitingRoomOpensLater')}
+          </p>
         </Card>
       </div>
     )
