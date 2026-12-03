@@ -931,11 +931,11 @@ function BlockContent({
               >
                 {portrait}
               </EditorImagePicker>
-            ) : (
+            ) : photo ? (
               <div className="h-28 w-28 shrink-0 overflow-hidden rounded-2xl bg-slate-200">
                 {portrait}
               </div>
-            )}
+            ) : null}
             <div>
               <p className="font-semibold">
                 {String(content.name || 'Speaker name')}
