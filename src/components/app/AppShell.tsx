@@ -10,6 +10,7 @@ import {
   LayoutTemplate,
   LogOut,
   Film,
+  CircleHelp,
   Settings,
   Users,
   Video,
@@ -188,6 +189,13 @@ export function AppShell() {
               to={path('/integrations')}
               icon={Link2}
               label={t('navigation.integrations')}
+            />
+          ) : null}
+          {!supportView ? (
+            <SidebarNavLink
+              to={path('/help')}
+              icon={CircleHelp}
+              label={t('navigation.help')}
             />
           ) : null}
           {!supportView ? (

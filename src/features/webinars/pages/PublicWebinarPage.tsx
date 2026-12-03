@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useParams, useSearchParams } from 'react-router'
-import { Calendar, Clock, Globe, Lock, MessageCircle } from 'lucide-react'
+import { Link, useParams, useSearchParams } from 'react-router'
+import { Calendar, Check, Clock, Lock, MessageCircle, Play } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Label } from '@/components/ui/Label'
 import { Card, CardTitle, CardDescription } from '@/components/ui/Card'
 import { Spinner } from '@/components/ui/Spinner'
 import { supabase } from '@/lib/supabase'
-import { localizedPath } from '@/i18n/localePath'
+import { currentLocale, localizedPath } from '@/i18n/localePath'
 import {
   fetchWebinarByHostname,
   fetchWebinarBySlug,
@@ -210,152 +210,207 @@ export function PublicWebinarPage() {
     )
   }
 
+  const bullets = webinar.description
+    ? descriptionBullets(webinar.description)
+    : null
+
   return (
-    <div className="mx-auto max-w-3xl py-12">
-      <div className="text-center">
-        <h1 className="text-foreground text-4xl font-bold tracking-tight">
-          {webinar.title}
-        </h1>
-        <p className="text-muted-foreground mt-4 text-lg">
-          {webinar.description}
-        </p>
-      </div>
-
-      <div className="mt-8 flex justify-center gap-4 text-sm text-gray-600 dark:text-gray-400">
-        <span className="flex items-center gap-1">
-          <Calendar className="h-4 w-4" />
-          {webinar.scheduled_at
-            ? new Date(webinar.scheduled_at).toLocaleString()
-            : t('scheduleOnDemand')}
-        </span>
-        {webinar.duration_minutes ? (
-          <span className="flex items-center gap-1">
-            <Clock className="h-4 w-4" />
-            {webinar.duration_minutes} {t('durationMinutes')}
+    <div className="relative min-h-svh px-4 py-8 sm:px-6">
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_10%,color-mix(in_srgb,var(--color-primary)_16%,transparent),transparent_42%),radial-gradient(circle_at_90%_80%,rgba(34,211,238,0.12),transparent_36%)]" />
+      <div className="mx-auto w-full max-w-6xl">
+        <Link
+          to={localizedPath('/')}
+          className="inline-flex items-center gap-2 text-sm font-semibold"
+        >
+          <span className="bg-primary text-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">
+            <Play className="h-3.5 w-3.5 fill-current" />
           </span>
-        ) : null}
-        <span className="flex items-center gap-1 capitalize">
-          {webinar.access_mode === 'public' ? (
-            <Globe className="h-4 w-4" />
-          ) : (
-            <Lock className="h-4 w-4" />
-          )}
-          {webinar.access_mode}
-        </span>
-      </div>
+          NewWebinars
+        </Link>
 
-      {isLoggedIn ? (
-        <Card className="mt-10 text-center">
-          <CardTitle>{t('hostPreviewTitle')}</CardTitle>
-          <CardDescription className="mt-2">
-            {t('hostPreviewDescription')}
-          </CardDescription>
-          <Button
-            className="mt-6"
-            onClick={() =>
-              (window.location.href = localizedPath(
-                `/${webinar.slug}/room?preview=1`,
-              ))
-            }
-          >
-            {t('openRoomPreview')}
-          </Button>
-        </Card>
-      ) : (
-        <Card className="mt-10">
-          <CardTitle>{t('register')}</CardTitle>
-          <CardDescription className="mt-2">
-            {t('registerDescription')}
-          </CardDescription>
-          <div className="mt-6 space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="fullName">{t('fullName')}</Label>
-              <Input
-                id="fullName"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-              />
+        <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+          <div className="pt-2">
+            <h1 className="max-w-xl text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
+              {webinar.title}
+            </h1>
+            {bullets ? (
+              <ul className="mt-8 space-y-3">
+                {bullets.map((bullet) => (
+                  <li key={bullet} className="flex items-start gap-3 text-base leading-7">
+                    <span className="bg-primary/10 text-primary mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full">
+                      <Check className="h-3.5 w-3.5" />
+                    </span>
+                    {bullet}
+                  </li>
+                ))}
+              </ul>
+            ) : webinar.description ? (
+              <p className="text-muted-foreground mt-6 max-w-xl text-lg leading-8 whitespace-pre-line">
+                {webinar.description}
+              </p>
+            ) : null}
+            <div className="mt-8 flex flex-wrap gap-3 text-sm">
+              <span className="bg-card inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+                <Calendar className="text-primary h-4 w-4" />
+                {webinar.scheduled_at
+                  ? formatWebinarWhen(webinar.scheduled_at)
+                  : t('scheduleOnDemand')}
+              </span>
+              {webinar.duration_minutes ? (
+                <span className="bg-card inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+                  <Clock className="text-primary h-4 w-4" />
+                  {webinar.duration_minutes} {t('durationMinutes')}
+                </span>
+              ) : null}
+              {webinar.access_mode !== 'public' ? (
+                <span className="bg-card inline-flex items-center gap-2 rounded-full border px-3 py-1.5">
+                  <Lock className="text-primary h-4 w-4" />
+                  {webinar.access_mode === 'password_protected'
+                    ? t('roomPassword', 'Slaptažodis')
+                    : webinar.access_mode === 'paid_access'
+                      ? t('paidAccess')
+                      : t('invitedOnly')}
+                </span>
+              ) : null}
             </div>
-            {webinar.access_mode === 'password_protected' && (
+          </div>
+
+          <Card className="rounded-3xl p-6 shadow-[0_24px_70px_-36px_rgba(53,43,124,0.55)] sm:p-8">
+            {isLoggedIn ? (
+              <div className="bg-muted mb-5 rounded-xl px-3 py-3 text-sm">
+                <p className="font-medium">{t('hostPreviewTitle')}</p>
+                <button
+                  type="button"
+                  className="text-primary mt-1 font-medium"
+                  onClick={() =>
+                    (window.location.href = localizedPath(
+                      `/${webinar.slug}/room?preview=1`,
+                    ))
+                  }
+                >
+                  {t('openRoomPreview')}
+                </button>
+              </div>
+            ) : null}
+            <CardTitle>{t('register')}</CardTitle>
+            <CardDescription className="mt-2">
+              {t('registerDescription')}
+            </CardDescription>
+            <div className="mt-6 space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="roomPassword">{t('roomPassword', 'Slaptažodis')}</Label>
+                <Label htmlFor="fullName">{t('fullName')}</Label>
                 <Input
-                  id="roomPassword"
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(event) => setPassword(event.target.value)}
+                  id="fullName"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
                 />
               </div>
-            )}
-            {webinar.access_mode === 'paid_access' && webinar.price_cents ? (
-              <p className="text-muted-foreground text-sm">
-                Įėjimas mokamas:{' '}
-                {(webinar.price_cents / 100).toLocaleString('lt-LT', {
-                  style: 'currency',
-                  currency: 'EUR',
-                })}
-              </p>
-            ) : null}
-            {webinar.access_mode === 'invited_only' ? (
-              <p className="text-muted-foreground text-sm">
-                Registruotis gali tik pakviestas el. paštas.
-              </p>
-            ) : null}
-            {(webinar.registration_method === 'email' ||
-              webinar.registration_method === 'both') && (
-              <form onSubmit={handleSubmit} className="space-y-4">
+              {webinar.access_mode === 'password_protected' && (
                 <div className="space-y-2">
-                  <Label htmlFor="email">{t('email')}</Label>
+                  <Label htmlFor="roomPassword">{t('roomPassword', 'Slaptažodis')}</Label>
                   <Input
-                    id="email"
-                    type="email"
+                    id="roomPassword"
+                    type="password"
                     required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    value={password}
+                    onChange={(event) => setPassword(event.target.value)}
                   />
                 </div>
+              )}
+              {webinar.access_mode === 'paid_access' && webinar.price_cents ? (
+                <p className="text-muted-foreground text-sm">
+                  {t('paidAccess')}:{' '}
+                  {(webinar.price_cents / 100).toLocaleString(
+                    dateLocale(currentLocale()),
+                    { style: 'currency', currency: 'EUR' },
+                  )}
+                </p>
+              ) : null}
+              {webinar.access_mode === 'invited_only' ? (
+                <p className="text-muted-foreground text-sm">{t('invitedOnly')}</p>
+              ) : null}
+              {(webinar.registration_method === 'email' ||
+                webinar.registration_method === 'both') && (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="email">{t('email')}</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                  </div>
+                  <Button type="submit" isLoading={isSubmitting} className="w-full">
+                    {isSubmitting ? t('registering') : t('registerByEmail')}
+                  </Button>
+                </form>
+              )}
+              {webinar.registration_method === 'both' && (
+                <div className="text-muted-foreground flex items-center gap-3 text-xs">
+                  <span className="bg-border h-px flex-1" />
+                  {t('or')}
+                  <span className="bg-border h-px flex-1" />
+                </div>
+              )}
+              {(webinar.registration_method === 'telegram' ||
+                webinar.registration_method === 'both') && (
                 <Button
-                  type="submit"
-                  isLoading={isSubmitting}
-                  className="w-full"
+                  type="button"
+                  disabled={isSubmitting}
+                  className="w-full bg-[#229ED9] text-white hover:bg-[#1d8fc4]"
+                  onClick={handleTelegramRegistration}
                 >
-                  {isSubmitting ? t('registering') : t('registerByEmail')}
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  {t('registerViaTelegram')}
                 </Button>
-              </form>
-            )}
-            {webinar.registration_method === 'both' && (
-              <div className="text-muted-foreground flex items-center gap-3 text-xs">
-                <span className="bg-border h-px flex-1" />
-                {t('or')}
-                <span className="bg-border h-px flex-1" />
-              </div>
-            )}
-            {(webinar.registration_method === 'telegram' ||
-              webinar.registration_method === 'both') && (
-              <Button
-                type="button"
-                disabled={isSubmitting}
-                className="w-full bg-[#229ED9] text-white hover:bg-[#1d8fc4]"
-                onClick={handleTelegramRegistration}
-              >
-                <MessageCircle className="mr-2 h-4 w-4" />
-                {t('registerViaTelegram')}
-              </Button>
-            )}
-            {intentId && (
-              <p className="text-center text-sm text-sky-700">
-                {t('telegramPending')}
-              </p>
-            )}
-            {registrationError && (
-              <p className="text-center text-sm text-red-600">
-                {registrationError}
-              </p>
-            )}
-          </div>
-        </Card>
-      )}
+              )}
+              {intentId && (
+                <p className="text-center text-sm text-sky-700">
+                  {t('telegramPending')}
+                </p>
+              )}
+              {registrationError && (
+                <p className="text-center text-sm text-red-600">
+                  {registrationError}
+                </p>
+              )}
+            </div>
+          </Card>
+        </div>
+      </div>
     </div>
   )
+}
+
+function descriptionBullets(text: string) {
+  const lines = text
+    .split(/\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+  if (lines.length > 1 && lines.every((line) => /^[-•*]\s+/.test(line))) {
+    return lines.map((line) => line.replace(/^[-•*]\s*/, ''))
+  }
+  const inline = text
+    .split(/\s*•\s*/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+  return inline.length > 1 ? inline : null
+}
+
+function dateLocale(locale: string) {
+  if (locale === 'lt') return 'lt-LT'
+  if (locale === 'ru') return 'ru-RU'
+  return 'en-GB'
+}
+
+function formatWebinarWhen(iso: string) {
+  return new Date(iso).toLocaleString(dateLocale(currentLocale()), {
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  })
 }

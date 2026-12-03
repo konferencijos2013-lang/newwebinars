@@ -36,6 +36,7 @@
     "telegram": "Telegram",
     "mail": "El. paštas",
     "integrations": "Integracijos",
+    "help": "Help",
     "admin": "Administravimas",
     "partners": "Partneriai"
   },
@@ -130,5 +131,30 @@
   "redirecting": "Nukreipiama…",
   "footerPrivacyPolicy": "Privatumo politika",
   "footerTerms": "Naudojimo sąlygos",
-  "footerContact": "Kontaktai"
+  "footerContact": "Kontaktai",
+  "help": {
+    "title": "Help",
+    "intro": "Pirma sukuriate gyvą vebinarą su el. pašto registracija ir data. Kai jį pravestate ir turite įrašą, tą patį vebinarą paverčiate evergreen.",
+    "copyTitle": "Paruoštas registracijos tekstas",
+    "copyHint": "Datą ir tekstą galėsite pakeisti formoje prieš išsaugodami. Vebinaras lieka juodraščiu, kol paspausite Publikuoti.",
+    "headlineLabel": "Antraštė",
+    "bulletsLabel": "Punktai",
+    "dateLabel": "Data",
+    "createButton": "Sukurti šį vebinarą",
+    "stepsTitle": "Gyvas vebinaras su registracija",
+    "steps": [
+      "Kabinete atidarykite Help ir paspauskite „Sukurti šį vebinarą“. Forma jau būna užpildyta.",
+      "Patikrinkite pavadinimą, aprašymo punktus ir datą. Datą galite pakeisti lauke Suplanuota.",
+      "Tipas turi būti Tiesioginis, registracija — El. paštu, prieiga — Vieša.",
+      "Paspauskite Išsaugoti. Vebinaras atsiranda sąraše kaip juodraštis.",
+      "Atidarykite jį ir paspauskite Publikuoti. Tik tada veikia registracijos nuoroda.",
+      "Nuoroda, kurią siunčia ManyChat: https://newwebinars.com/w/kaip-parduoti-kai-nesate-prie-ekrano"
+    ],
+    "evergreenTitle": "Kai vebinaras jau pravestas",
+    "evergreen": [
+      "Redagavime tipo pakeisti negalima. Sukurkite naują vebinarą ir pasirinkite tipą Automatizuotas / evergreen.",
+      "Atidarykite Grafikai ir pridėkite grafiką „Pagal pareikalavimą“. Nauja registracija tada gauna savo seansą, o ne seną datą.",
+      "ManyChat nuorodą pakeiskite į naujo vebinaro adresą."
+    ]
+  }
 }

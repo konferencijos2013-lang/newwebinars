@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useNavigate } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Label } from '@/components/ui/Label'
@@ -25,14 +25,25 @@ function toIsoDateTime(value: string): string | null {
 export function WebinarCreatePage() {
   const { t } = useTranslation('webinars')
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
   const account = useAccount()
+  const requestedType = searchParams.get('type')
+  const requestedRegistration = searchParams.get('registration')
 
-  const [title, setTitle] = useState('')
-  const [slug, setSlug] = useState('')
-  const [type, setType] = useState<'live' | 'automated'>('live')
-  const [description, setDescription] = useState('')
-  const [scheduledAt, setScheduledAt] = useState('')
-  const [durationMinutes, setDurationMinutes] = useState('')
+  const [title, setTitle] = useState(searchParams.get('title') ?? '')
+  const [slug, setSlug] = useState(searchParams.get('slug') ?? '')
+  const [type, setType] = useState<'live' | 'automated'>(
+    requestedType === 'automated' ? 'automated' : 'live',
+  )
+  const [description, setDescription] = useState(
+    searchParams.get('description') ?? '',
+  )
+  const [scheduledAt, setScheduledAt] = useState(
+    searchParams.get('scheduled') ?? '',
+  )
+  const [durationMinutes, setDurationMinutes] = useState(
+    searchParams.get('duration') ?? '',
+  )
   const [maxParticipants, setMaxParticipants] = useState('')
   const [accessMode, setAccessMode] = useState<
     'public' | 'password_protected' | 'paid_access' | 'invited_only'
@@ -42,7 +53,11 @@ export function WebinarCreatePage() {
   const [waitingRoom, setWaitingRoom] = useState(true)
   const [registrationMethod, setRegistrationMethod] = useState<
     'email' | 'telegram' | 'both'
-  >('email')
+  >(
+    requestedRegistration === 'telegram' || requestedRegistration === 'both'
+      ? requestedRegistration
+      : 'email',
+  )
   const [earlyEntry, setEarlyEntry] = useState('15')
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)

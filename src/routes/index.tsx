@@ -40,6 +40,7 @@ import { MailPage } from '@/features/settings/pages/MailPage'
 import { TelegramPage } from '@/features/settings/pages/TelegramPage'
 import { AffiliatePage } from '@/features/affiliate/pages/AffiliatePage'
 import { AnalyticsPage } from '@/features/analytics/pages/AnalyticsPage'
+import { HelpPage } from '@/features/help/HelpPage'
 import { AiDashboardPage } from '@/features/ai/pages/AiDashboardPage'
 import { AiChatPage } from '@/features/ai/pages/AiChatPage'
 import { AiPromptsPage } from '@/features/ai/pages/AiPromptsPage'
@@ -252,6 +253,7 @@ export function AppRoutes() {
           />
           <Route path="billing" element={<BillingPage />} />
           <Route path="settings" element={<SettingsPage />} />
+          <Route path="help" element={<HelpPage />} />
           <Route path="invite/:token" element={<InviteAcceptPage />} />
           <Route path="integrations" element={<IntegrationsPage />} />
           <Route path="telegram" element={<TelegramPage />} />

@@ -36,6 +36,7 @@
     "telegram": "Telegram",
     "mail": "Email",
     "integrations": "Integrations",
+    "help": "Help",
     "admin": "Administration",
     "partners": "Partners"
   },
@@ -130,5 +131,30 @@
   "redirecting": "Redirecting…",
   "footerPrivacyPolicy": "Privacy Policy",
   "footerTerms": "Terms of Service",
-  "footerContact": "Contact"
+  "footerContact": "Contact",
+  "help": {
+    "title": "Help",
+    "intro": "First create a live webinar with email registration and a date. After you have run it and have the recording, turn that same webinar into evergreen.",
+    "copyTitle": "Ready registration copy",
+    "copyHint": "You can change the date and text in the form before saving. The webinar stays a draft until you press Publish.",
+    "headlineLabel": "Headline",
+    "bulletsLabel": "Bullets",
+    "dateLabel": "Date",
+    "createButton": "Create this webinar",
+    "stepsTitle": "Live webinar with registration",
+    "steps": [
+      "In the cabinet open Help and press “Create this webinar”. The form is already filled in.",
+      "Check the title, description bullets, and date. Change the date in the Scheduled at field if you need to.",
+      "Type must be Live, registration must be Email, and access must be Public.",
+      "Press Save. The webinar appears in the list as a draft.",
+      "Open it and press Publish. The registration link works only after that.",
+      "The link ManyChat should send: https://newwebinars.com/w/kaip-parduoti-kai-nesate-prie-ekrano"
+    ],
+    "evergreenTitle": "After the webinar has been run",
+    "evergreen": [
+      "The type cannot be changed later. Create a new webinar and choose Automated / evergreen.",
+      "Open Schedules and add an On demand schedule. A new registration then gets its own session instead of the old date.",
+      "Change the ManyChat link to the new webinar address."
+    ]
+  }
 }
