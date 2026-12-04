@@ -219,7 +219,7 @@ export function PublicWebinarPage() {
       <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_10%,color-mix(in_srgb,var(--color-primary)_16%,transparent),transparent_42%),radial-gradient(circle_at_90%_80%,rgba(34,211,238,0.12),transparent_36%)]" />
       <div className="mx-auto w-full max-w-6xl">
         <Link
-          to={localizedPath('/')}
+          to="/"
           className="inline-flex items-center gap-2 text-sm font-semibold"
         >
           <span className="bg-primary text-primary-foreground flex h-8 w-8 items-center justify-center rounded-lg">

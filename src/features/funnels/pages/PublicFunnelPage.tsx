@@ -4,7 +4,6 @@ import { Link, Navigate, useParams } from 'react-router'
 import { Card } from '@/components/ui/Card'
 import { Spinner } from '@/components/ui/Spinner'
 import { BlockRenderer } from '@/features/funnels/components/BlockRenderer'
-import { localizedPath } from '@/i18n/localePath'
 import { supabase } from '@/lib/supabase'
 import type { FunnelBlock } from '@/shared/database.types'
 import { backgroundStyle, pageContentStyle } from '@/features/funnels/pageTheme'
@@ -138,16 +137,13 @@ export function PublicFunnelPage() {
         </div>
         <footer className="text-muted-foreground px-4 pt-2 pb-8 text-center text-xs">
           <span className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            <Link className="hover:text-foreground underline" to={localizedPath('/privacy')}>
+            <Link className="hover:text-foreground underline" to="/privacy">
               {t('common:footerPrivacyPolicy')}
             </Link>
-            <Link className="hover:text-foreground underline" to={localizedPath('/terms')}>
+            <Link className="hover:text-foreground underline" to="/terms">
               {t('common:footerTerms')}
             </Link>
-            <Link
-              className="hover:text-foreground underline"
-              to={localizedPath('/cookie-policy')}
-            >
+            <Link className="hover:text-foreground underline" to="/cookie-policy">
               {t('common:footerCookiePolicy')}
             </Link>
           </span>
