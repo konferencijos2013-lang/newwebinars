@@ -77,6 +77,8 @@ export function CookieConsent() {
                   <Link
                     className="text-primary font-medium underline underline-offset-4"
                     to="/cookie-policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
                   >
                     {t('cookieConsent.policyLink')}
                   </Link>

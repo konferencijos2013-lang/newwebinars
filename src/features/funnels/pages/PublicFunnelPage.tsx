@@ -137,13 +137,28 @@ export function PublicFunnelPage() {
         </div>
         <footer className="text-muted-foreground px-4 pt-2 pb-8 text-center text-xs">
           <span className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            <Link className="hover:text-foreground underline" to="/privacy">
+            <Link
+              className="hover:text-foreground underline"
+              to="/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {t('common:footerPrivacyPolicy')}
             </Link>
-            <Link className="hover:text-foreground underline" to="/terms">
+            <Link
+              className="hover:text-foreground underline"
+              to="/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {t('common:footerTerms')}
             </Link>
-            <Link className="hover:text-foreground underline" to="/cookie-policy">
+            <Link
+              className="hover:text-foreground underline"
+              to="/cookie-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               {t('common:footerCookiePolicy')}
             </Link>
           </span>
