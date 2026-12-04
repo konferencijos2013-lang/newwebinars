@@ -8,6 +8,7 @@ import {
   sanitizedPagePath,
   trackAnalyticsEvent,
   trackPurchaseOnce,
+  trackWebinarRegistrationOnce,
 } from './dataLayer'
 
 declare global {
@@ -16,12 +17,12 @@ declare global {
   }
 }
 
-function setConsent(analytics: boolean) {
+function setConsent(analytics: boolean, marketing = false) {
   const preferences: ConsentPreferences = {
     version: CONSENT_VERSION,
     necessary: true,
     analytics,
-    marketing: false,
+    marketing,
     updatedAt: new Date().toISOString(),
   }
   localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(preferences))
@@ -85,6 +86,21 @@ describe('analytics data layer', () => {
     expect(trackPurchaseOnce(purchase)).toBe(false)
     setConsent(true)
     expect(trackPurchaseOnce(purchase)).toBe(true)
+  })
+
+  it('sends one registration conversion after marketing consent', () => {
+    const registration = {
+      registration_method: 'email' as const,
+      registration_source: 'funnel' as const,
+    }
+
+    expect(trackWebinarRegistrationOnce('reg_1', registration)).toBe(false)
+    setConsent(false, true)
+    expect(trackWebinarRegistrationOnce('reg_1', registration)).toBe(true)
+    expect(trackWebinarRegistrationOnce('reg_1', registration)).toBe(false)
+    expect(window.dataLayer).toEqual([
+      { event: 'webinar_registration', ...registration },
+    ])
   })
 
   it('removes query strings and fragments from page paths', () => {

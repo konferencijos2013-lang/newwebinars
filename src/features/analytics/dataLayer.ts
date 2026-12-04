@@ -1,4 +1,7 @@
-import { hasAnalyticsConsent } from '@/features/consent/consent'
+import {
+  hasAnalyticsConsent,
+  hasMarketingConsent,
+} from '@/features/consent/consent'
 
 type AnalyticsEvents = {
   page_view: { page_path: string }
@@ -26,6 +29,7 @@ type AnalyticsEvents = {
 
 type AnalyticsEventName = keyof AnalyticsEvents
 const PURCHASE_STORAGE_PREFIX = 'newwebinars_analytics_purchase_'
+const REGISTRATION_STORAGE_PREFIX = 'newwebinars_meta_registration_'
 
 /**
  * Pushes an allow-listed, PII-free event only when analytics consent exists.
@@ -39,6 +43,34 @@ export function trackAnalyticsEvent<EventName extends AnalyticsEventName>(
 
   window.dataLayer = window.dataLayer ?? []
   window.dataLayer.push({ event, ...parameters })
+  return true
+}
+
+/**
+ * Sends one registration conversion for the Meta pixel. Marketing consent is
+ * enough, because the pixel tag itself is blocked without ad storage.
+ */
+export function trackWebinarRegistrationOnce(
+  registrationId: string,
+  parameters: AnalyticsEvents['webinar_registration'],
+) {
+  if (!hasMarketingConsent() || !registrationId) return false
+  const storageKey = `${REGISTRATION_STORAGE_PREFIX}${registrationId}`
+
+  try {
+    if (localStorage.getItem(storageKey)) return false
+  } catch {
+    // Tracking may still proceed when browser storage is unavailable.
+  }
+
+  window.dataLayer = window.dataLayer ?? []
+  window.dataLayer.push({ event: 'webinar_registration', ...parameters })
+
+  try {
+    localStorage.setItem(storageKey, '1')
+  } catch {
+    // A later visit may send the event again when storage is unavailable.
+  }
   return true
 }
 

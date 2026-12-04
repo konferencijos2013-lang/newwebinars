@@ -4,7 +4,10 @@ import { Button } from '@/components/ui/Button'
 import { localizedPath } from '@/i18n/localePath'
 import { Card, CardDescription, CardTitle } from '@/components/ui/Card'
 import { Spinner } from '@/components/ui/Spinner'
-import { trackAnalyticsEvent } from '@/features/analytics/dataLayer'
+import {
+  trackAnalyticsEvent,
+  trackWebinarRegistrationOnce,
+} from '@/features/analytics/dataLayer'
 import {
   fetchRegistrationByToken,
   fetchWebinarBySlug,
@@ -94,6 +97,12 @@ function WaitingRoomRuntimeContent({
         setWebinar(loadedWebinar)
         setRegistration(loadedRegistration)
         setStatus('ready')
+        trackWebinarRegistrationOnce(loadedRegistration.id, {
+          registration_method: loadedRegistration.registration_method,
+          registration_source: window.location.pathname.includes('/f/')
+            ? 'funnel'
+            : 'public_webinar',
+        })
 
         markEnteredWaitingRoom(accessToken)
           .then(() =>
