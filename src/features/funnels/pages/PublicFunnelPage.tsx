@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Navigate, useParams } from 'react-router'
+import { Link, Navigate, useParams } from 'react-router'
 import { Card } from '@/components/ui/Card'
 import { Spinner } from '@/components/ui/Spinner'
 import { BlockRenderer } from '@/features/funnels/components/BlockRenderer'
+import { localizedPath } from '@/i18n/localePath'
 import { supabase } from '@/lib/supabase'
 import type { FunnelBlock } from '@/shared/database.types'
 import { backgroundStyle, pageContentStyle } from '@/features/funnels/pageTheme'
@@ -22,7 +23,7 @@ type PublicFunnelPageData = {
 }
 
 export function PublicFunnelPage() {
-  const { t } = useTranslation('funnels')
+  const { t } = useTranslation(['funnels', 'common'])
   const { slug, path } = useParams<{ slug: string; path: string }>()
   const [data, setData] = useState<PublicFunnelPageData | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -135,6 +136,22 @@ export function PublicFunnelPage() {
             )
           })}
         </div>
+        <footer className="text-muted-foreground px-4 pt-2 pb-8 text-center text-xs">
+          <span className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <Link className="hover:text-foreground underline" to={localizedPath('/privacy')}>
+              {t('common:footerPrivacyPolicy')}
+            </Link>
+            <Link className="hover:text-foreground underline" to={localizedPath('/terms')}>
+              {t('common:footerTerms')}
+            </Link>
+            <Link
+              className="hover:text-foreground underline"
+              to={localizedPath('/cookie-policy')}
+            >
+              {t('common:footerCookiePolicy')}
+            </Link>
+          </span>
+        </footer>
       </div>
     </main>
   )
